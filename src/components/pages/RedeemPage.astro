@@ -29,8 +29,8 @@ const options = [
     who: lang === 'th' ? 'บุคคลธรรมดา' : 'Individuals',
     body:
       lang === 'th'
-        ? 'ให้ชื่อผู้รับประโยชน์และเหตุผลในการไถ่ถอน BlockEdge จะไถ่ถอน I-REC ภายใต้บัญชีของบริษัทโดยบันทึกชื่อผู้รับประโยชน์ไว้'
-        : 'Provide the beneficial name and reason for retirement. BlockEdge retires the I-RECs under its account with the beneficiary recorded.',
+        ? 'ให้ชื่อผู้รับประโยชน์และเหตุผลในการไถ่ถอน BlockEdge จะไถ่ถอน I-REC ภายใต้บัญชีของบริษัทโดยบันทึกชื่อผู้รับประโยชน์ไว้ การไถ่ถอนอาจมีค่าธรรมเนียมเพิ่มเติม เจ้าหน้าที่จะติดต่อคุณเพื่อยืนยัน'
+        : 'Provide the beneficial name and reason for retirement. BlockEdge retires the I-RECs under its account with the beneficiary recorded. Retirement may require an additional fee; staff will contact you to confirm.',
   },
 ];
 
@@ -193,6 +193,12 @@ const steps = [
                     <label class="field-label" for="redeem-reason">{lang === 'th' ? 'เหตุผลในการไถ่ถอน *' : 'Reason for retirement *'}</label>
                     <textarea class="textarea" id="redeem-reason" name="retirementReason" rows={3} placeholder={lang === 'th' ? 'เช่น การรายงาน Scope 2 หรือข้อกำหนดด้าน ESG' : 'e.g. Scope 2 reporting or an ESG requirement'} data-redeem-reason></textarea>
                   </div>
+                  <p class="redeem-fee-note">
+                    <Icon name="TriangleAlert" size={14} />
+                    {lang === 'th'
+                      ? 'การไถ่ถอนอาจมีค่าธรรมเนียมเพิ่มเติม เจ้าหน้าที่จะติดต่อคุณเพื่อยืนยันค่าธรรมเนียมก่อนดำเนินการ'
+                      : 'Retirement may require an additional fee. Our staff will contact you to confirm the fee before processing.'}
+                  </p>
                 </div>
 
                 <div class="field">
@@ -304,7 +310,7 @@ const steps = [
   .redeem-option h3 { font-size: 1rem; line-height: 1.3; }
   .redeem-option p { margin-top: 6px; font-size: 1rem; line-height: 1.65; color: var(--ink-3); }
 
-  .redeem-layout { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 20px; margin-top: 22px; align-items: start; }
+  .redeem-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 22px; align-items: start; }
   @media (max-width: 980px) { .redeem-layout { grid-template-columns: 1fr; } }
   .redeem-guide { display: flex; flex-direction: column; gap: 14px; }
   .redeem-card { padding: 22px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); }
@@ -329,6 +335,8 @@ const steps = [
   .redeem-form .field-hint[data-tone='error'] { color: var(--danger); }
   .redeem-form .field-hint[data-tone='pending'] { color: var(--ink-3); }
   .redeem-form .input[readonly] { background: var(--surface-2); }
+  .redeem-fee-note { display: flex; gap: 8px; margin: 0; padding: 10px 12px; border-left: 3px solid var(--warning); border-radius: var(--radius-sm); background: var(--surface-2); color: var(--ink-2); font-size: 14px; line-height: 1.5; }
+  .redeem-fee-note svg { flex-shrink: 0; margin-top: 2px; color: var(--warning); }
   .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .redeem-error { color: var(--danger); font-size: 1rem; }
   .redeem-submit { width: 100%; min-height: 48px; }
